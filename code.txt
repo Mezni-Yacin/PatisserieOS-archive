@@ -1,0 +1,27 @@
+tree /f /a > structure.txt
+----------------------------
+cd PatisserieOS
+
+-----------------------------
+cote backend : 
+
+cd backend    
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+.\venv\Scripts\Activate.ps1
+python manage.py runserver
+----------------------------------------
+cd frontend 
+npm run dev
+  
+-------------------- backend Password  
+Superadmin@django.com
+admin
+------------------------------------------ Password Saas
+super admin saas 
+
+admin@saas.com          
+admin 
+-----------
+boulanger@test.tn
+Test1234!
+

@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-app: #f6f2eb;
+  --bg-surface: #fffdf9;
+  --bg-sidebar: #33261f;
+  --bg-sidebar-hover: #49372c;
+  --bg-sidebar-active: #8b5e45;
+
+  --fg-primary: #302923;
+  --fg-secondary: #766c62;
+  --fg-inverse: #ffffff;
+
+  --accent: #8b5e45;
+  --accent-light: #a67355;
+  --accent-soft: #f4e9df;
+
+  --border: #e7ddd2;
+  --border-light: #f2ebe3;
+
+  --success: #25815a;
+  --warning: #bd852a;
+  --danger: #bb5149;
+
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --shadow-sm: 0 2px 8px rgba(63, 43, 29, 0.045);
+  --shadow-md: 0 8px 22px rgba(63, 43, 29, 0.08);
+  --shadow-lg: 0 16px 42px rgba(92, 59, 38, 0.13);
+
+  --sidebar-width: 260px;
+  --navbar-height: 64px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-app);
+  color: var(--fg-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  color: #fff;
+  background: var(--accent);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+.page-title,
+.card-title,
+.auth-title {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(139, 94, 69, 0.25);
+  outline-offset: 2px;
+}
+
+/* ---------- Auth pages ---------- */
+#root {
+  min-height: 100vh;
+}
+
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.72), transparent 27%),
+    radial-gradient(circle at 85% 80%, rgba(177, 124, 86, 0.17), transparent 30%),
+    linear-gradient(135deg, #eee4d7 0%, #f7f2eb 52%, #e9d9c8 100%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 36px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(118, 87, 63, 0.14);
+  box-shadow: 0 24px 60px rgba(69, 48, 31, 0.15);
+  animation: cardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.025em;
+}
+
+.auth-title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.auth-subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--fg-secondary);
+  margin-bottom: 28px;
+}
+
+.auth-form { display: flex; flex-direction: column; gap: 16px; }
+
+.input-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.input-group { position: relative; }
+
+.input-group input {
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 0 4px rgba(139, 94, 69, 0.12);
+}
+
+.input-group .input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+.auth-error {
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  color: #9b3932;
+  background: #fff2ef;
+  border: 1px solid #f0d1ca;
+  border-radius: var(--radius-sm);
+}
+
+.auth-btn {
+  padding: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-md);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.auth-btn:hover:not(:disabled) {
+  background: #714a36;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(89, 57, 37, 0.2);
+}
+
+.auth-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.auth-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.88rem;
+  color: var(--fg-secondary);
+}
+
+.auth-footer a,
+.auth-card a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.auth-card a:hover {
+  color: #714a36;
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 32px 24px;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+}

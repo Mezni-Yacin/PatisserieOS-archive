@@ -1,0 +1,572 @@
+.chef-page {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  color: var(--fg-primary, #302820);
+}
+
+.chef-hero {
+  display: flex;
+  min-height: 190px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 22px;
+  color: #fffaf5;
+  background:
+    radial-gradient(circle at 84% 22%, rgba(255, 255, 255, 0.2), transparent 30%),
+    linear-gradient(118deg, #47352f, #84583f 60%, #c18b63);
+  box-shadow: 0 16px 36px rgba(78, 50, 36, 0.15);
+}
+
+.chef-hero-compact {
+  min-height: 155px;
+}
+
+.chef-eyebrow {
+  display: inline-block;
+  color: #a67355;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.chef-hero .chef-eyebrow {
+  color: #f1d2b6;
+}
+
+.chef-hero h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  letter-spacing: -0.05em;
+}
+
+.chef-hero p {
+  max-width: 680px;
+  margin: 0;
+  color: rgba(255, 250, 245, 0.84);
+  font-size: 0.94rem;
+}
+
+.chef-hero-mark {
+  display: grid;
+  width: 96px;
+  height: 96px;
+  flex: 0 0 96px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+  color: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 3rem;
+  transform: rotate(7deg);
+}
+
+.chef-toolbar,
+.chef-toolbar-actions {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chef-toolbar {
+  margin: 18px 0;
+}
+
+.chef-toolbar label,
+.chef-modal form > label,
+.chef-form-row label {
+  display: flex;
+  min-width: 180px;
+  flex-direction: column;
+  gap: 7px;
+  color: #6f6259;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.chef-toolbar select,
+.chef-toolbar input,
+.chef-task-actions select,
+.chef-modal input,
+.chef-modal select,
+.chef-modal textarea {
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #e5dbd1;
+  border-radius: 10px;
+  outline: none;
+  color: #302820;
+  background: #fff;
+  font: inherit;
+}
+
+.chef-toolbar select:focus,
+.chef-toolbar input:focus,
+.chef-task-actions select:focus,
+.chef-modal input:focus,
+.chef-modal select:focus,
+.chef-modal textarea:focus {
+  border-color: #b9825e;
+  box-shadow: 0 0 0 3px rgba(185, 130, 94, 0.14);
+}
+
+.chef-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 750;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.chef-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.chef-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chef-button-primary {
+  color: #fffaf5;
+  background: #80543e;
+}
+
+.chef-button-light {
+  border-color: #e8ded5;
+  color: #624d40;
+  background: #fff;
+}
+
+.chef-alert {
+  margin: 14px 0;
+  padding: 13px 16px;
+  border: 1px solid #f0d1c7;
+  border-radius: 12px;
+  color: #8f3527;
+  background: #fff4f0;
+  font-size: 0.84rem;
+}
+
+.chef-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.chef-kpi {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 3px 12px;
+  min-height: 94px;
+  padding: 17px;
+}
+
+.chef-kpi-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  grid-row: span 2;
+  place-items: center;
+  border-radius: 12px;
+  color: #795239;
+  background: #f5e9df;
+  font-size: 1.15rem;
+}
+
+.chef-kpi > span:nth-child(2) {
+  color: #786e66;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.chef-kpi strong {
+  font-size: 1.4rem;
+  letter-spacing: -0.04em;
+}
+
+.chef-kpi-warning .chef-kpi-icon {
+  color: #92611e;
+  background: #fbf1dc;
+}
+
+.chef-kpi-success .chef-kpi-icon {
+  color: #37714d;
+  background: #e8f3eb;
+}
+
+.chef-production-panel,
+.chef-table-panel {
+  min-width: 0;
+  padding: 20px;
+}
+
+.chef-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.chef-section-heading h2 {
+  margin: 5px 0 0;
+  font-size: 1.08rem;
+  letter-spacing: -0.025em;
+}
+
+.chef-search input {
+  width: min(280px, 46vw);
+}
+
+.chef-empty {
+  display: grid;
+  min-height: 150px;
+  place-items: center;
+  padding: 24px;
+  border: 1px dashed #e6ddd4;
+  border-radius: 14px;
+  color: #786e66;
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+.chef-task-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.chef-task-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #eee6df;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff, #fdfaf7);
+}
+
+.chef-task-card.is-overdue {
+  border-color: #ecc3b8;
+  background: #fffaf8;
+}
+
+.chef-task-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+
+.chef-task-branch {
+  color: #988579;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.chef-status {
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: var(--chef-status-color, #705d4c);
+  background: color-mix(in srgb, var(--chef-status-color, #a78b71) 13%, white);
+  font-size: 0.69rem;
+  font-weight: 750;
+}
+
+.chef-task-card h3 {
+  overflow: hidden;
+  margin: 12px 0 4px;
+  font-size: 1.02rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chef-task-reference {
+  margin: 0;
+  color: #82776f;
+  font-size: 0.75rem;
+}
+
+.chef-task-facts {
+  display: grid;
+  grid-template-columns: 0.6fr 0.9fr 1.2fr;
+  gap: 8px;
+  margin: 17px 0;
+}
+
+.chef-task-facts > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chef-task-facts small {
+  color: #93877d;
+  font-size: 0.66rem;
+}
+
+.chef-task-facts strong {
+  overflow: hidden;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chef-priority {
+  text-transform: capitalize;
+}
+
+.chef-priority-high,
+.chef-priority-urgent,
+.is-overdue .chef-task-facts > span:last-child strong {
+  color: #aa4938;
+}
+
+.chef-task-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chef-task-actions select {
+  min-width: 0;
+  flex: 1;
+}
+
+.chef-reference-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.chef-reference-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.chef-reference-card > span:nth-child(2) {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chef-reference-card strong {
+  font-size: 0.82rem;
+}
+
+.chef-reference-card small {
+  color: #82776f;
+  font-size: 0.69rem;
+}
+
+.chef-reference-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 11px;
+  color: #795239;
+  background: #f5e9df;
+}
+
+.chef-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  overflow-y: auto;
+  place-items: center;
+  padding: 20px;
+  background: rgba(39, 30, 24, 0.48);
+}
+
+.chef-modal {
+  width: min(100%, 570px);
+  padding: 23px;
+  box-shadow: 0 24px 70px rgba(39, 30, 24, 0.25);
+}
+
+.chef-modal form {
+  display: grid;
+  gap: 14px;
+}
+
+.chef-modal form > label,
+.chef-form-row label {
+  color: #6f6259;
+}
+
+.chef-modal textarea {
+  resize: vertical;
+}
+
+.chef-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.chef-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 5px;
+}
+
+.chef-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  color: #69594c;
+  background: #f5eee8;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.chef-table-wrap {
+  overflow-x: auto;
+}
+
+.chef-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.chef-table th,
+.chef-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #f0e9e3;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.chef-table th {
+  color: #84766a;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chef-table td {
+  color: #453a32;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 850px) {
+  .chef-task-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chef-reference-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .chef-hero {
+    min-height: 150px;
+    padding: 22px;
+  }
+
+  .chef-hero-mark {
+    width: 65px;
+    height: 65px;
+    flex-basis: 65px;
+    border-radius: 21px;
+    font-size: 2.2rem;
+  }
+
+  .chef-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .chef-toolbar label,
+  .chef-toolbar-actions {
+    width: 100%;
+  }
+
+  .chef-toolbar-actions > * {
+    flex: 1;
+  }
+
+  .chef-kpis {
+    gap: 8px;
+  }
+
+  .chef-kpi {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    min-height: 105px;
+    padding: 12px;
+  }
+
+  .chef-kpi-icon {
+    width: 32px;
+    height: 32px;
+    grid-row: auto;
+  }
+
+  .chef-kpi > span:nth-child(2) {
+    font-size: 0.67rem;
+  }
+
+  .chef-kpi strong {
+    font-size: 1.18rem;
+  }
+
+  .chef-section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .chef-search input {
+    width: 100%;
+  }
+
+  .chef-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .chef-task-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
